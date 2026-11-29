@@ -18,10 +18,10 @@
   {{-- ============ SIDEBAR ============ --}}
   <div class="sidebar-wrapper" id="sidebar">
     <a href="{{ url('/') }}" class="sidebar-brand">
-        <svg class="brand-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      <svg class="brand-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor"
         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>
-    </svg>
+      </svg>
     <span>SparkFit</span>
     </a>
 
@@ -39,6 +39,13 @@
           </li>
           <li class="sidebar-menu-item">
             <a href="#" class="sidebar-menu-link"><i class="bi bi-check2-square"></i><span>Tasks</span></a>
+          </li>
+
+          <li class="sidebar-menu-item">
+            <a href="{{ route('logs.index') }}"
+               class="sidebar-menu-link {{ request()->routeIs('logs.index') ? 'active' : '' }}">
+              <i class="bi bi-journal-text"></i><span>My Records</span>
+            </a>
           </li>
         </ul>
       </div>
@@ -116,10 +123,10 @@
           </button>
           <ul class="dropdown-menu dropdown-menu-quick-action" aria-labelledby="quick-actions-dropdown">
             <li class="dropdown-header">Quick Add</li>
-            <li><a class="dropdown-item" href="#"><i class="bi bi-heart-pulse"></i> Log workout</a></li>
-            <li><a class="dropdown-item" href="#"><i class="bi bi-book"></i> Log reading / meditation</a></li>
-            <li><a class="dropdown-item" href="#"><i class="bi bi-cash-coin"></i> Add transaction</a></li>
-            <li><a class="dropdown-item" href="#"><i class="bi bi-people"></i> Log a connection</a></li>
+            <li><a class="dropdown-item" href="{{ route('logs.create', ['pillar' => 'physical']) }}"><i class="bi bi-heart-pulse"></i> Log workout</a></li>
+            <li><a class="dropdown-item" href="{{ route('logs.create', ['pillar' => 'mental']) }}"><i class="bi bi-book"></i> Log reading / meditation</a></li>
+            {{-- <li><a class="dropdown-item" href="{{ route('transactions.create') }}"><i class="bi bi-cash-coin"></i> Add transaction</a></li> --}}
+            <li><a class="dropdown-item" href="{{ route('logs.create', ['pillar' => 'social']) }}"><i class="bi bi-people"></i> Log a connection</a></li>
             <li><hr class="dropdown-divider"></li>
             <li><a class="dropdown-item" href="#"><i class="bi bi-check2-square"></i> New task</a></li>
             <li><a class="dropdown-item" href="#"><i class="bi bi-bullseye"></i> New goal</a></li>
@@ -176,8 +183,15 @@
             <li><a class="dropdown-item" href="#"><i class="bi bi-person"></i> My Account</a></li>
             <li><a class="dropdown-item" href="#"><i class="bi bi-gear"></i> Settings</a></li>
             <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
-          </ul>
+            <li>
+              <form action="{{ route('logout') }}" method="POST">
+                @csrf
+              <button type="submit" class="dropdown-item text-danger">
+                <i class="bi bi-box-arrow-right"></i> Logout
+              </button>
+            </form>
+          </li>
+        </ul>
         </div>
       </div>
     </header>
@@ -202,7 +216,7 @@
       <div class="footer-left">
         <span class="footer-logo"><i class="bi bi-asterisk"></i> SparkFit</span>
         <span class="footer-separator">|</span>
-        <span class="footer-copy">&copy; {{ date('Y') }} SparkFit. Built on the Spark Admin template (MIT).</span>
+        <span class="footer-copy">&copy; {{ date('Y') }} SparkFit. Be Smarter,Be Stronger, Be Better (@No$h) .</span>
       </div>
     </footer>
   </div>
