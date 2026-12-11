@@ -9,7 +9,133 @@
     <link rel="stylesheet" href="{{ asset('assets/libs/bootstrap/css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/libs/bootstrap-icons/bootstrap-icons.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/main.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/sparkfit.css') }}">
+    {{-- <link rel="stylesheet" href="{{ asset('assets/css/sparkfit.css') }}"> --}}
+    <style>
+        /* ---------- Bright gym picture ---------- */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background:
+                linear-gradient(rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.05)),
+                url('{{ asset('assets/images/gym-hero.svg') }}') center / cover no-repeat;
+            filter: saturate(1.6) brightness(1.15);
+        }
+
+        .login-wrapper {
+            background-color: transparent;
+        }
+
+        /* ---------- Frosted glass card ---------- */
+        .login-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: 28px;
+            padding: 2.75rem 2.5rem;
+            box-shadow: 0 30px 70px rgba(30, 11, 54, 0.35);
+            animation: cardIn 0.6s ease both;
+        }
+
+        .login-card:hover {
+            transform: none;
+            box-shadow: 0 30px 70px rgba(30, 11, 54, 0.35);
+        }
+
+        @keyframes cardIn {
+            from { opacity: 0; transform: translateY(18px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ---------- Logo badge ---------- */
+        .login-brand {
+            color: #1E0B36;
+            margin-bottom: 1.25rem;
+        }
+
+        .login-brand:hover {
+            color: #6D28D9;
+        }
+
+        .login-brand .brand-logo {
+            width: 48px;
+            height: 48px;
+            padding: 11px;
+            border-radius: 15px;
+            color: #fff;
+            background: linear-gradient(135deg, #6D28D9, #F472B6);
+            box-shadow: 0 8px 20px rgba(109, 40, 217, 0.35);
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .login-brand:hover .brand-logo {
+            transform: rotate(-10deg) scale(1.08);
+        }
+
+        .login-subtitle {
+            color: #6B5F85;
+            margin-bottom: 1.75rem;
+        }
+
+        /* ---------- Inputs ---------- */
+        .login-form-label {
+            color: #1E0B36;
+        }
+
+        .login-input {
+            background: #fff;
+            border: 1.5px solid #E6DDF7;
+            border-radius: 14px;
+        }
+
+        .login-input-group i.input-icon {
+            color: #9B86C9;
+        }
+
+        .login-input-group:focus-within i.input-icon {
+            color: #6D28D9;
+        }
+
+        .login-input:focus {
+            border-color: #6D28D9;
+            box-shadow: 0 0 0 4px rgba(109, 40, 217, 0.15);
+        }
+
+        .custom-checkbox-input:checked {
+            background-color: #6D28D9;
+            border-color: #6D28D9;
+        }
+
+        /* ---------- Sign in / Create account button ---------- */
+        .btn-login {
+            background: linear-gradient(135deg, #6D28D9, #DB2777);
+            border-radius: 14px;
+            padding: 0.95rem;
+            box-shadow: 0 10px 24px rgba(109, 40, 217, 0.35);
+        }
+
+        .btn-login:hover {
+            background: linear-gradient(135deg, #5B21B6, #BE185D);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px rgba(109, 40, 217, 0.45);
+        }
+
+        /* ---------- Links ---------- */
+        .login-footer-text a {
+            color: #6D28D9;
+        }
+
+        .login-footer-text a:hover {
+            color: #DB2777;
+        }
+
+        @media (max-width: 480px) {
+            .login-card { padding: 2rem 1.5rem; }
+        }
+    </style>
 </head>
 <body>
     <div class="login-wrapper">

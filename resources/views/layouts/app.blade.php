@@ -129,7 +129,7 @@
             <li><a class="dropdown-item" href="{{ route('logs.create', ['pillar' => 'social']) }}"><i class="bi bi-people"></i> Log a connection</a></li>
             <li><hr class="dropdown-divider"></li>
             <li><a class="dropdown-item" href="#"><i class="bi bi-check2-square"></i> New task</a></li>
-            <li><a class="dropdown-item" href="#"><i class="bi bi-bullseye"></i> New goal</a></li>
+            <li><a class="dropdown-item" href="{{ route('goals.create') }}"><i class="bi bi-bullseye"></i> New goal</a></li>
           </ul>
         </div>
       </div>

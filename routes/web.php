@@ -4,6 +4,7 @@ use App\Http\Controllers\ActivityLogController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\GoalController;
 
 // Only visitors who are NOT signed in can see these pages
 Route::middleware('guest')->group(function () {
@@ -30,4 +31,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/logs', [ActivityLogController::class, 'index'])->name('logs.index');
     Route::get('/logs/create', [ActivityLogController::class, 'create'])->name('logs.create');
     Route::post('/logs', [ActivityLogController::class, 'store'])->name('logs.store');
+
+
+    
+    // Goals
+    Route::get('/goals/create', [GoalController::class, 'create'])->name('goals.create');
+    Route::post('/goals', [GoalController::class, 'store'])->name('goals.store');
 });
